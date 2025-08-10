@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+
+    <title>Yuka - Update Final V2 (Revisi Gabungan)</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css?family=inter" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css?family=cambria" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css?family=Trebuchet+MS" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet"/>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!-- Pastikan kit ini dimuat dengan benar agar ikon Font Awesome seperti "plus-circle" muncul -->
+    <script src="https://kit.fontawesome.com/58d86214a7.js" crossorigin="anonymous"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Trebuchet MS", sans-serif; -webkit-tap-highlight-color: transparent; }
+        body, html { min-height: 100vh; height: 100%; background: linear-gradient(#F1F3FF, #F1F3FF); }
+
+        /* Floating Header Styles -- MULAI CSS HEADER */
+        .floating-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            background-color: #F1F3FF; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1002; display: flex; align-items: center;
+            padding: 0 10px; /* Padding kiri kanan header */
+            transition: margin-left 0.4s ease;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0; /* Mencegah mengecil */
+        }
+        .sidebar-toggler-header, .sidebar-menu-button {
+            background: none; border: none; color: #333; font-size: 1.75rem;
+            cursor: pointer; padding: 10px;
+        }
+        
+        .cok{
+          padding:10px;
+        }
+        .sidebar-toggler-header { margin-right: 5px; display: none; }
+        .sidebar-menu-button { margin-right: 5px; display: none; z-index: 1005; }
+
+
+        .header-search {
+            flex-grow: 1; /* Biarkan search mengambil ruang sisa */
+            display: flex;
+            justify-content: center; /* Pusatkan form di dalam container search */
+            margin: 0 10px; /* Jarak dari tombol menu dan ikon kanan */
+            min-width: 0; /* Penting agar bisa mengecil jika perlu */
+        }
+        .header-search form {
+            display: flex;
+            width: 100%;
+           
+            max-width: 400px; /* Batasi lebar maksimum form pencarian */
+        }
+        .header-search input[type="search"] {
+            flex-grow: 1; padding: 8px 12px; border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px; outline: none; font-size: 0.9em;
+            min-width: 80px; /* Min width untuk input agar tidak terlalu penyet */
+            background-color: #f2f2f2;
+            font-family: "Trebuchet MS", sans-serif;
+        }
+        .header-search button[type="submit"] {
+            padding: 8px 10px; border: 1px solid #ddd; border-left: none;
+            background-color: #f5f5f5; color: #555; cursor: pointer;
+            border-radius: 0 8px 8px 0;
+            flex-shrink: 0; /* Mencegah tombol search mengecil */
+        }
+        .header-search button[type="submit"] i { font-size: 1em; }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Jarak antar ikon */
+            flex-shrink: 0; /* Mencegah mengecil */
+        }
+        .header-icon-link {
+            color: #333;
+            font-size: 1.2rem; /* Ukuran ikon disesuaikan */
+            text-decoration: none;
+            padding: 7px; /* Padding ikon disesuaikan */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%; /* Membuat area klik lebih baik jika diberi background hover */
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .header-icon-link:hover {
+            color: #151A2D;
+        }
+
+        /* Penyesuaian responsif untuk header di mobile */
+        @media (max-width: 768px) {
+            .floating-header { padding: 0 8px; }
+            .header-left { margin-right: 5px; }
+            .header-search { margin: 0 5px; }
+            .header-search input[type="search"] { font-size: 0.85em; padding: 8px 10px; min-width: 50px; }
+            .header-search button[type="submit"] { padding: 8px 8px;}
+
+            .header-right { gap: 4px; margin-left: 5px; }
+            .header-icon-link { font-size: 1.1rem; padding: 6px; }
+        }
+
+        @media (max-width: 480px) { /* Untuk layar sangat kecil */
+            .header-search input[type="search"] { min-width: 40px; font-size: 0.8em; }
+            .header-search input[type="search"]::placeholder { content: "Cari..."; }
+            .header-icon-link { font-size: 1rem; padding: 5px; }
+            .header-right { gap: 2px; }
+            .header-search { margin: 0 3px; }
+            .header-left { margin-right: 3px; }
+        }
+        /* Floating Header Styles -- AKHIR CSS HEADER */
+
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed; top: 0; left: -270px;
+            z-index: 1003; width: 270px; height: 100vh;
+            background: #CBD4FF;
+            transition: left 0.4s ease, width 0.4s ease;
+        }
+        .sidebar.collapsed { width: 85px; left: 0 !important; }
+        .sidebar.open-mobile { left: 0 !important; }
+
+        .sidebar .sidebar-header {
+            display: flex; position: relative; padding: 0 15px;
+            align-items: center; justify-content: space-between;
+            height: 60px;
+        }
+        
+        .profile-info-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px; 
+            flex-grow: 1; 
+            overflow: hidden; 
+        }
+
+        .sidebar-header .header-logo-sidebar img {
+            width: 45px; height: 45px; display: block;
+            object-fit: cover; border-radius: 50%;
+            transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease;
+            flex-shrink: 0; 
+        }
+        .sidebar.collapsed .sidebar-header .header-logo-sidebar img { 
+            width: 36px; height: 36px;
+        }
+
+        .sidebar-user-info-bordered {
+            border: 1px solid #a0aec0; 
+            border-radius: 8px;
+            padding: 6px 8px; 
+            background-color: rgba(255,255,255,0.15);
+            flex-grow: 1; 
+            overflow: hidden; 
+        }
+        .sidebar.collapsed .sidebar-user-info-bordered {
+            display: none; 
+        }
+
+        .sidebar-profile-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            line-height: 1.2; 
+            opacity: 1;
+            width: 100%; 
+            overflow: hidden; 
+            transition: opacity 0.2s 0.1s ease, width 0.3s ease; 
+        }
+        .sidebar.collapsed .sidebar-profile-details {
+            opacity: 0;
+            pointer-events: none;
+            width: 0; 
+        }
+        .sidebar-profile-username,
+        .sidebar-profile-email {
+            color: #151A2D;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%; 
+        }
+         .sidebar-profile-username {
+            font-weight: 600;
+            font-size: 0.85em; 
+        }
+        .sidebar-profile-email {
+            font-size: 0.7em;
+            color: #303030; 
+        }
+        .sidebar-profile-saldo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 100%;
+        }
+        .sidebar-profile-saldo {
+            color: #151A2D;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.7em;
+            font-weight: 500;
+            flex-grow: 1; 
+        }
+        .saldo-topup-icon {
+            color: #1070FF; 
+            font-size: 0.9em; 
+            text-decoration: none;
+            margin-left: 5px; 
+            cursor: pointer;
+            flex-shrink: 0; 
+        }
+        .saldo-topup-icon:hover {
+            color: #0056b3;
+        }
+
+        .sidebar-close-button {
+            background: none; border: none; 
+            color: #151A2D; 
+            font-size: 1.6rem; 
+            cursor: pointer; padding: 5px; 
+            flex-shrink: 0; 
+        }
+        .sidebar.collapsed .sidebar-close-button { display: none; }
+        .sidebar:not(.collapsed) .sidebar-close-button { display: block; }
+
+        @media (min-width: 769px) {
+            .sidebar:not(.collapsed) .sidebar-close-button { display: block; }
+            .sidebar.collapsed .sidebar-close-button { display: none !important; } 
+        }
+        @media (max-width: 768px) {
+            .sidebar .sidebar-close-button { display: none; } 
+            .sidebar.open-mobile .sidebar-close-button { display: block; } 
+            .sidebar.open-mobile .sidebar-profile-details,
+            .sidebar.open-mobile .sidebar-user-info-bordered { 
+                opacity: 1;
+                width: auto; 
+            }
+            .sidebar.open-mobile .sidebar-user-info-bordered {
+                display: block; 
+            }
+             .profile-info-wrapper {
+                width: calc(100% - 40px); 
+            }
+        }
+
+        .sidebar-nav .nav-list { list-style: none; display: flex; gap: 4px; padding: 0 15px; flex-direction: column; transform: translateY(10px); transition: 0.4s ease; }
+        .sidebar .sidebar-nav .primary-nav {
+            overflow-y: auto; scrollbar-width: thin; padding-bottom: 20px;
+            height: calc(100vh - 60px - 80px - 70px); 
+            scrollbar-color: transparent transparent;
+        }
+        .sidebar .sidebar-nav .primary-nav:hover { scrollbar-color: #F1F3FF transparent; }
+        .sidebar.collapsed .sidebar-nav .primary-nav { overflow-y: unset; transform: translateY(10px); height: calc(100vh - 60px - 70px); }
+        .sidebar-nav .nav-item .nav-link {
+            color: #404040; display: flex; gap: 12px; white-space: nowrap;
+            border-radius: 8px; padding: 10px 15px; align-items: center;
+            text-decoration: none; border: 1px solid #CBD4FF; transition: 0.4s ease;
+        }
+        .sidebar-nav .nav-item:is(:hover, .open)>.nav-link:not(.dropdown-title) { color: #fff; background: #151A2D; }
+        .sidebar .nav-link .nav-label { transition: opacity 0.3s ease; }
+        .sidebar.collapsed .nav-link :where(.nav-label, .dropdown-icon) { opacity: 0; pointer-events: none; }
+        .sidebar.collapsed .nav-link .dropdown-icon { transition: opacity 0.3s 0s ease; }
+        .sidebar-nav .secondary-nav {
+            position: absolute; bottom: 10px; width: 100%;
+            background: #CBD4FF; padding-bottom: 10px;
+        }
+        .sidebar-nav .nav-item { position: relative; }
+        .sidebar-nav .dropdown-container .dropdown-icon { margin: 0 -4px 0 auto; transition: transform 0.4s ease, opacity 0.3s 0.2s ease; }
+        .sidebar-nav .dropdown-container.open .dropdown-icon { transform: rotate(180deg); }
+        .sidebar-nav .dropdown-menu { height: 0; overflow-y: hidden; list-style: none; padding-left: 15px; transition: height 0.4s ease; }
+        .sidebar.collapsed .dropdown-menu {
+            position: absolute; top: 0; left: 100%; width: 200px; opacity: 0;
+            height: auto !important; padding: 7px 10px; overflow-y: unset; pointer-events: none;
+            border-radius: 0 10px 10px 0; background: #1c223a; box-shadow: 5px 5px 10px rgba(0,0,0,0.2);
+            transition: opacity 0.3s ease, transform 0.3s ease; transform: translateX(-10px);
+        }
+        .sidebar.collapsed .nav-item:hover > .dropdown-menu { opacity: 1; pointer-events: auto; transform: translateX(0); }
+        .dropdown-menu .nav-item .nav-link { color: #151A2D; padding: 9px 15px; }
+        .sidebar.collapsed .dropdown-menu .nav-link { padding: 7px 15px; white-space: nowrap; }
+        .dropdown-menu .nav-item .nav-link.dropdown-title { display: none; color: #fff; font-weight: 500; padding: 9px 15px; }
+        .sidebar.collapsed .dropdown-menu .nav-item .nav-link.dropdown-title { display: block; }
+
+        /* Konten Utama */
+        .content-pusher {
+            padding-top: 75px; /* Adjust based on header height */
+            transition: margin-left 0.4s ease;
+            padding-bottom: 20px;
+        }
+
+        /* Slideshow (Banner) - FULL WIDTH */
+        .slideshow-container {
+            width: 100%; position: relative; margin: 0 auto 15px auto; /* Added margin-bottom */
+            overflow: hidden;
+        }
+        .mySlides img {
+            display: block; width: 100%; height: auto; object-fit: cover; border-radius: 0px; box-shadow: none;
+        }
+        .dot-container {
+            text-align:center; padding: 10px 0 0 0; /* Adjusted padding */
+        }
+        .dot {
+            height: 6px; width: 6px; margin: 0 3px; background-color: #ccc;
+            border-radius: 50%; display: inline-block;
+            transition: background-color 0.6s ease, width 0.3s ease;
+        }
+        .dot.active { background-color: #336699; width:8px; }
+        .fade { animation-name: fade; animation-duration: 1.5s; }
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+        /* Styles untuk konten halaman - blok pembungkus section */
+        .content-block {
+            background-color: #ffffff; margin: 15px 3px; padding: 15px;
+            border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+        /* Remove top margin from the very first content-block in content-pusher */
+        .content-pusher > .content-block:first-child {
+            margin-top: 0;
+        }
+
+
+        #location-info-block .cardose {
+            display: flex; align-items: center; margin-bottom: 0; padding: 0;
+        }
+         .jpg {
+            width: 7%; border-radius:100%;
+            object-fit:cover; margin-left:10px; padding: 2px; background-color: #eee;
+        }
+        .txto {
+            color: #0A1128; font-size: 5px; font-weight: 300;
+            white-space: nowrap; overflow: hidden;margin-bottom:10px;
+            margin-left:10px;
+        }
+
+        .section-title { /* Default style for section titles without "Lihat Semua" */
+            font-size: 18px; font-weight:600; color:#333; margin-bottom: 15px; padding: 0;
+        }
+        .section-title-promo { /* Specific class for promo section title with "Lihat Semua" */
+            font-size: 18px; font-weight:600; color:#333; margin-bottom: 15px; padding: 0;
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-title-promo .see-all-link {
+            font-size: 15px; font-weight: 600;padding:3px;
+            color: #2a67ab; text-decoration: none;
+        }
+        .section-title-promo .see-all-link:hover { text-decoration: underline; }
+
+        .category-scroll-wrapper {
+            overflow-x: auto; white-space:nowrap; padding-bottom: 5px;
+        }
+        .category-scroll-wrapper > div { display:inline-block; vertical-align:top; margin-right:12px; }
+        .category-scroll-wrapper > div:last-child { margin-right: 0; }
+        .card-link-wrapper { text-decoration: none; color: inherit;}
+        .card22 {
+            background:#fff; box-shadow: 0 2px 4px rgba(0,0,0,0.08); border-radius: 10px;
+            text-align: center; color: black; width: 75px; padding:8px 5px;
+        }
+        .card22 img { width: 65%; margin: 0 auto 8px auto; display:block; }
+        .card22 div { font-size: 0.75em;font-weight:600;color:#404040; white-space: normal; line-height: 1.2; }
+
+        /* === CSS FOR PRODUCT CARDS (MARKETPLACE) === */
+        .marketplace-scroll-wrapper {
+            overflow-x: auto; white-space: nowrap; padding-bottom: 10px; 
+        }
+        .product-card-wrapper { 
+            display: inline-block; vertical-align: top;
+            width: 170px; margin-right: 12px;
+        }
+        .product-card-wrapper:last-child { margin-right: 0; }
+        .product-card {
+            background-color: #fff; border: 1px solid #e9e9e9; 
+            border-radius: 8px; overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+        .product-link { text-decoration: none; color: inherit; display: block; }
+        .product-image-container {
+            position: relative; width: 100%; height: 160px; 
+            overflow: hidden; background-color: #f5f5f5;
+        }
+        .product-image-container img {
+            display: block; width: 100%; height: 100%; object-fit: cover; 
+        }
+        .promo-badge {
+            position: absolute; top: 10px; right: 10px;
+            background-image: url('data:image/svg+xml;utf8,<svg width="85" height="25" viewBox="0 0 85 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H77.5L85 12.5L77.5 25H0V0Z" fill="%23FFC940"/><path d="M0 0H77L84.5 12.5L77 25H0V0Z" fill="url(%23paint0_linear_1_2)"/><defs><linearGradient id="paint0_linear_1_2" x1="42.25" y1="0" x2="42.25" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="%23FFB800"/><stop offset="1" stop-color="%23FF9C00"/></linearGradient></defs></svg>');
+            background-size: contain; background-repeat: no-repeat;
+            color: #6D3B00; padding: 4px 10px 4px 6px; 
+            font-size: 0.6em; font-weight: bold; line-height: 1.5; 
+            text-transform: uppercase; z-index: 1;
+            width: 85px; height: 25px; display: flex;
+            align-items: center; justify-content: center;
+            box-sizing: border-box; font-family: 'Poppins', sans-serif;
+        }
+        .promo-badge span { margin-left: -2px; }
+        .product-details { padding: 12px; }
+        .product-title {
+            font-size: 0.8em; font-weight: 500; color: #333;
+            margin-bottom: 6px; white-space: normal; line-height: 1.3;
+            height: 2.6em; overflow: hidden; text-overflow: ellipsis;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        }
+        .product-price {
+            font-size: 0.9em; font-weight: bold;
+            color: #D32F2F; margin-bottom: 8px;
+        }
+        .product-rating {
+            font-size: 0.7em; color: #555; margin-bottom: 8px;
+            display: flex; align-items: center;
+        }
+        .product-rating .stars {
+            color: #FFC107; margin-right: 4px; letter-spacing: -1px;
+        }
+        .product-rating .sold-count { color: #757575; }
+        .product-shipping-info {
+            display: flex; align-items: center; font-size: 0.7em; 
+            color: #00796b; background-color: #e0f2f1; 
+            padding: 3px 6px; border-radius: 4px; line-height: 1.2;
+        }
+        .product-shipping-info .fas.fa-truck { font-size: 0.9em; margin-right: 5px; }
+        /* === END CSS FOR PRODUCT CARDS === */
+
+        .recommended-jasa-scroll-wrapper {
+            overflow-x: auto; white-space:nowrap; padding-bottom: 5px;
+        }
+        .recommended-jasa-scroll-wrapper > div { display:inline-block; vertical-align:top; margin-right:12px; }
+        .recommended-jasa-scroll-wrapper > div:last-child { margin-right: 0; }
+        .card24 {
+            background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.1); border-radius: 10px;
+            text-align: center; color: black; width: 160px; padding-bottom:10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card24:hover {
+            transform: translateY(-3px); box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+        }
+        .card24 img { width: 100%; height:100px; object-fit:cover; margin:0 auto 10px auto; display:block; border-radius:10px 10px 0 0;}
+        .card24 div { font-size: 0.85em;color:#404040;font-weight:600; padding: 0 10px; white-space:normal; line-height: 1.3; }
+
+        .clearfix::after { content: ""; clear: both; display: table; }
+
+        /* Responsive Styles Tambahan */
+        @media (min-width: 769px) {
+            .sidebar-toggler-header { display: block !important; }
+            .sidebar-menu-button { display: none !important; }
+        }
+        @media (max-width: 768px) {
+            .sidebar-toggler-header { display: none !important; }
+            .sidebar-menu-button { display: flex !important; }
+            .sidebar.open-mobile .sidebar-nav .primary-nav { overflow-y: auto; transform: translateY(10px); }
+            .sidebar.open-mobile .nav-link :where(.nav-label, .dropdown-icon) { opacity: 1; pointer-events: auto; }
+            .sidebar.open-mobile .dropdown-menu {
+                position: static; width: auto; opacity: 1; height: 0; padding-left: 15px;
+                overflow-y: hidden; pointer-events: auto; border-radius: 0;
+                background: transparent; box-shadow: none; transform: none;
+            }
+            .floating-header, .content-pusher { margin-left: 0px !important; }
+            .product-card-wrapper { width: 150px; }
+            .product-image-container { height: 140px; }
+            .product-details { padding: 10px; }
+            .product-title { font-size: 0.75em; }
+            .product-price { font-size: 0.85em; }
+            .promo-badge { width: 75px; height: 22px; font-size: 0.55em; top: 8px; right: 8px; }
+            
+            /* Ensure first content block and slideshow have correct margins on mobile */
+            .content-pusher > .content-block:first-child { /* Location Info */
+                 margin: 0 10px 15px 10px !important; /* !important to override general .content-block */
+                 padding: 15px !important;
+            }
+            .slideshow-container { /* Directly target slideshow for its specific margins */
+                margin: 0 auto 15px auto !important; /* Overrides any .content-block margin if it had it */
+            }
+             .mySlides img { height: 180px; 
+               border-radius:18px;
+               padding:10px;
+             }
+
+            /* General content-block for others like category, recommended */
+            .content-block { 
+                margin: 15px 10px; 
+                padding: 15px;
+            }
+        }
+         @media (max-width: 400px) {
+            .product-card-wrapper { width: 135px; }
+            .product-image-container { height: 125px; }
+            .product-title { font-size: 0.7em; height: 2.4em; -webkit-line-clamp: 2;}
+            .product-price { font-size: 0.8em; }
+            .product-rating { font-size: 0.5em; }
+            .product-shipping-info { font-size: 0.65em; }
+        }
+    </style>
+</head>
+<body>
+    <header class="floating-header">
+        <div class="header-left">
+            <button class="sidebar-toggler-header"> <span class="material-symbols-rounded">menu</span> </button>
+            <button class="sidebar-menu-button"> <span class="material-symbols-rounded">menu</span> </button>
+        </div>
+        <div class="header-search">
+            <form action="#" method="GET" id="header-search-form">
+                <input type="search" id="header-ycari" name="ycari" placeholder="Cari...">
+            </form>
+        </div>
+        <!-- Start: Added icons here -->
+        <div class="header-right">
+            <a href="#" class="header-icon-link" aria-label="Notifications">
+                 <span class="material-symbols-rounded">notifications</span>
+            </a>
+            <a href="action://act/profile" class="header-icon-link" aria-label="Account">
+                 <span class="material-symbols-rounded">account_circle</span>
+            </a>
+             <!-- Anda bisa tambahkan ikon lain jika perlu, misal keranjang -->
+             <!-- <a href="#" class="header-icon-link" aria-label="Cart"><span class="material-symbols-rounded">shopping_cart</span></a> -->
+        </div>
+        <!-- End: Added icons here -->
+    </header>
+
+    <aside class="sidebar">
+        <header class="sidebar-header">
+            <div class="profile-info-wrapper">
+                <a class="header-logo-sidebar" href="action://act/profile">
+                    <img alt="Logo Sidebar" src="{foto}"/>
+                </a>
+                <div class="sidebar-user-info-bordered">
+                    <div class="sidebar-profile-details">
+                        <span class="sidebar-profile-username">{username}</span>
+                        <span class="sidebar-profile-email">{verifikasi_email}</span>
+                        <div class="sidebar-profile-saldo-container">
+                            <span class="sidebar-profile-saldo">{saldo}</span>
+                            <!-- Font Awesome icon is correctly placed here -->
+                            <a href="action://topup" class="saldo-topup-icon" aria-label="Top Up Saldo"><i class="fas fa-plus-circle"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="sidebar-close-button"><span class="material-symbols-rounded">close</span></button>
+        </header>
+        <nav class="sidebar-nav">
+            <ul class="nav-list primary-nav">
+                <li class="nav-item"> <a class="nav-link" href="#"> <span class="material-symbols-rounded">dashboard</span> <span class="nav-label">Dashboard</span> </a> <ul class="dropdown-menu"><li class="nav-item"><a class="nav-link dropdown-title" href="#">Dashboard Detail</a></li></ul> </li>
+                <li class="nav-item dropdown-container"> <a class="nav-link dropdown-toggle" href="#"> <span class="material-symbols-rounded">calendar_today</span> <span class="nav-label">Services</span> <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span> </a> <ul class="dropdown-menu"> <li class="nav-item"><a class="nav-link dropdown-title" href="#">All Services</a></li> <li class="nav-item"><a class="nav-link dropdown-link" href="#">IT Consulting</a></li> <li class="nav-item"><a class="nav-link dropdown-link" href="#">Cloud Solutions</a></li> <li class="nav-item"><a class="nav-link dropdown-link" href="#">Mobile Apps</a></li> </ul> </li>
+                <li class="nav-item"> <a class="nav-link" href="#"> <span class="material-symbols-rounded">notifications</span> <span class="nav-label">Notifications</span> </a> <ul class="dropdown-menu"><li class="nav-item"><a class="nav-link dropdown-title" href="#">View Notifications</a></li></ul> </li>
+                <li class="nav-item"> <a class="nav-link" href="#"> <span class="material-symbols-rounded">local_library</span> <span class="nav-label">Resources</span> </a> <ul class="dropdown-menu"><li class="nav-item"><a class="nav-link dropdown-title" href="#">Browse Resources</a></li></ul> </li>
+                <li class="nav-item dropdown-container"> <a class="nav-link dropdown-toggle" href="#"> <span class="material-symbols-rounded">star</span> <span class="nav-label">Bookmarks</span> <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span> </a> <ul class="dropdown-menu"> <li class="nav-item"><a class="nav-link dropdown-title" href="#">All Bookmarks</a></li> <li class="nav-item"><a class="nav-link dropdown-link" href="#">Saved Tutorials</a></li> <li class="nav-item"><a class="nav-link dropdown-link" href="#">Favorite Blogs</a></li> <li class="nav-item"><a class="nav-link dropdown-link" href="#">Resource Guides</a></li> </ul> </li>
+                <li class="nav-item"> <a class="nav-link" href="#"> <span class="material-symbols-rounded">extension</span> <span class="nav-label">Extensions</span> </a> <ul class="dropdown-menu"><li class="nav-item"><a class="nav-link dropdown-title" href="#">Manage Extensions</a></li></ul> </li>
+                <li class="nav-item"> <a class="nav-link" href="#"> <span class="material-symbols-rounded">settings</span> <span class="nav-label">Settings</span> </a> <ul class="dropdown-menu"><li class="nav-item"><a class="nav-link dropdown-title" href="#">Account Settings</a></li></ul> </li>
+            </ul>
+            <ul class="nav-list secondary-nav">
+                <li class="nav-item"> <a class="nav-link" href="#"> <span class="material-symbols-rounded">help</span> <span class="nav-label">Support</span> </a> <ul class="dropdown-menu"><li class="nav-item"><a class="nav-link dropdown-title" href="#">Get Support</a></li></ul> </li>
+                <li class="nav-item"> <a class="nav-link" href="#"> <span class="material-symbols-rounded">logout</span> <span class="nav-label">Sign Out</span> </a> <ul class="dropdown-menu"><li class="nav-item"><a class="nav-link dropdown-title" href="#">Confirm Sign Out</a></li></ul> </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content-pusher">
+        <!-- Info Lokasi Pengguna (Content Block) -->
+        <!-- This is the first content-block -->
+             <div class="cardose">
+                <img class="jpg" src="https://i.imghippo.com/files/OFW8117ANs.png" alt="User Location Icon">
+                <p class="txto"><span>{lokasi_kota},{lokasi_provinsi}</span></p>
+            </div>
+        </div>
+
+        <!-- Slideshow (Banner) FULL WIDTH -->
+        <div class="slideshow-container"> <!-- Not a content-block, for full width -->
+            <div class="mySlides fade"> <img src="https://i.ibb.co.com/0C4D0xp/instagram-5.jpg" alt="Slide 1"/> </div>
+            <div class="mySlides fade"> <img src="https://i.ibb.co.com/RNnky22/instagram-2.jpg" alt="Slide 2"/> </div>
+            <div class="dot-container">
+                <span class="dot"></span> <span class="dot"></span>
+            </div>
+        </div>
+
+        <!-- Blok untuk Category -->
+        <div class="content-block" id="category-section"> <!-- URUTAN DIPINDAH KE SINI -->
+            <div class="section-title">Category</div> <!-- "Lihat Semua" link removed -->
+            <div class="category-scroll-wrapper">
+                <div> <a href="action://p/66c6865206454" class="card-link-wrapper"> <div class="card22" style="background-color: #e0f7fa;"> <img alt="Tukang" src="https://i.imghippo.com/files/bMg7504kmE.jpg"/> <div> Tukang </div> </div></a> </div>
+                <div> <a href="action://p/66db0cfdaf1d7" class="card-link-wrapper"> <div class="card22" style="background-color: #e8f5e9;"> <img alt="Instalasi" src="https://i.imghippo.com/files/QjHe4363XyA.jpg"/> <div> Instalasi </div> </div></a> </div>
+                <div> <a href="https://jgjk.mobi/p/6271d97c5ee19" class="card-link-wrapper"> <div class="card22" style="background-color: #fff3e0;"> <img alt="Cleaning" src="https://i.imghippo.com/files/1915SbY.jpg"/> <div> Cleaning </div> </div></a> </div>
+                <div> <a href="https://jgjk.mobi/p/626e0e26b9ba3" class="card-link-wrapper"> <div class="card22" style="background-color: #fce4ec;"> <img alt="Maintenance" src="https://i.imghippo.com/files/yE7295g.png"/> <div> Maintenance </div> </div></a> </div>
+                <div> <a href="https://jgjk.mobi/p/632fd8a6ad257" class="card-link-wrapper"> <div class="card22" style="background-color: #f1f8e9;"> <img alt="Custom" src="https://indoreno.wordpress.com/wp-content/uploads/2025/05/1000014951.png"/> <div> Custom </div> </div></a> </div>
+                <div> <a href="https://jgjk.mobi/m/627cdb8ec26c1" class="card-link-wrapper"> <div class="card22" style="background-color: #e3f2fd;"> <img alt="Design" src="https://i.imghippo.com/files/HuJ5986wwM.jpg"/> <div> Design </div> </div></a> </div>
+            </div>
+        </div>
+
+        <!-- Blok untuk Recommended Jasa -->
+        <div class="content-block" id="recommended-jasa-section">
+            <div class="section-title">Recommended Jasa</div> <!-- "Lihat Semua" link removed -->
+            <div class="recommended-jasa-scroll-wrapper">
+                <div> <a href="action://p/66c6865206454" class="card-link-wrapper"> <div class="card24"> <img alt="Pasang CCTV" src="https://i.imghippo.com/files/hoVL3536igE.png" style="background-color:#e8a1af;"/> <div> Pasang CCTV Rumah & Kantor </div> </div> </a> </div>
+                <div> <a href="action://p/66db0cfdaf1d7" class="card-link-wrapper"> <div class="card24"> <img alt="Servis AC" src="https://i.imghippo.com/files/hoVL3536igE.png" style="background-color:#fbb102;"/> <div> Servis AC Profesional Cepat </div> </div> </a> </div>
+                <div> <a href="action://p/66db0cfdaf1d7" class="card-link-wrapper"> <div class="card24"> <img alt="Renovasi Rumah" src="https://i.imghippo.com/files/hoVL3536igE.png" style="background-color:#a5d6a7;"/> <div> Renovasi Rumah Terpercaya </div> </div> </a> </div>
+                <div> <a href="action://p/66db0cfdaf1d7" class="card-link-wrapper"> <div class="card24"> <img alt="Jasa Angkut" src="https://i.imghippo.com/files/hoVL3536igE.png" style="background-color:#b39ddb;"/> <div> Jasa Angkut Barang Pindahan </div> </div> </a> </div>
+            </div>
+        </div>
+             <!-- === Marketplace Section (Product Cards) === -->
+        <div class="cok">
+            <div class="section-title-promo"> <!-- Used specific class here -->
+                <span>Matrial Terbaik Untuk Kamu</span>
+                <a href="action://lihatsemua/promo" class="see-all-link">Lihat Semua</a>
+            </div>
+            <div class="marketplace-scroll-wrapper">
+                 <div class="product-card-wrapper">
+                     <a href="action://product/123" class="product-link">
+                         <div class="product-card">
+                             <div class="product-image-container">
+                                 <img src="##" alt="Heim Studio TOSHI Side Table">
+                             </div>
+                             <div class="product-details">
+                                 <div class="product-title">Heim Studio TOSHI Side Table</div>
+                                 <div class="product-price">Rp498.000</div>
+                                 <div class="product-rating">
+                                     <span class="stars">★★★★★</span> <span class="sold-count">(333 Terjual)</span>
+                                 </div>
+                                 <div class="product-shipping-info">
+                                     <i class="fas fa-truck"></i> Gratis Ongkir
+                                 </div>
+                             </div>
+                         </div>
+                     </a>
+                 </div>
+                 <div class="product-card-wrapper">
+                     <a href="action://product/124" class="product-link">
+                         <div class="product-card">
+                             <div class="product-image-container">
+                                 <img src="##" alt="Heim Studio KORA Side Table Abu-abu">
+                             </div>
+                             <div class="product-details">
+                                 <div class="product-title">Heim Studio KORA Side Table Abu-abu</div>
+                                 <div class="product-price">Rp516.000</div>
+                                 <div class="product-rating">
+                                     <span class="stars">★★★★★</span> <span class="sold-count">(53 Terjual)</span>
+                                 </div>
+                                 <div class="product-shipping-info">
+                                     <i class="fas fa-truck"></i> Gratis Ongkir
+                                                             </div>
+                             </div>
+                         </div>
+                     </a>
+                 </div>
+                 <div class="product-card-wrapper">
+                     <a href="action://product/124" class="product-link">
+                         <div class="product-card">
+                             <div class="product-image-container">
+                                 <img src="##" alt="Heim Studio KORA Side Table Abu-abu">
+                             </div>
+                             <div class="product-details">
+                                 <div class="product-title">Heim Studio KORA Side Table Abu-abu</div>
+                                 <div class="product-price">Rp516.000</div>
+                                 <div class="product-rating">
+                                     <span class="stars">★★★★★</span> <span class="sold-count">(53 Terjual)</span>
+                                 </div>
+                                 <div class="product-shipping-info">
+                                     <i class="fas fa-truck"></i> Gratis Ongkir
+                                     
+                                     
+                                 </div>
+                             </div>
+                         </div>
+                     </a>
+                 </div>
+                 <!-- Add more product-card-wrapper divs here for more products -->
+            </div>
+        </div>
+
+        
+        <div style="padding-bottom: 20px;"></div>
+    </main>
+
+    <script>
+    // JavaScript (sama seperti sebelumnya, pastikan tidak ada error di console)
+    document.addEventListener('DOMContentLoaded', function() {
+        const sidebarElement = document.querySelector(".sidebar");
+        const mainContentPusher = document.querySelector('.content-pusher');
+        const floatingHeader = document.querySelector('.floating-header');
+        const sidebarTogglerHeader = document.querySelector('.sidebar-toggler-header');
+        const sidebarMenuButtonMobile = document.querySelector('.sidebar-menu-button');
+        const sidebarCloseButton = document.querySelector('.sidebar-close-button');
+        const searchInput = document.getElementById('header-ycari'); 
+
+        // Optional: Basic check for required elements
+        if (!sidebarElement) console.error("Sidebar element (.sidebar) not found!");
+        if (!mainContentPusher) console.error("Content pusher (.content-pusher) not found!");
+        if (!floatingHeader) console.error("Floating header (.floating-header) not found!");
+        if (!sidebarTogglerHeader) console.error("Desktop sidebar toggler (.sidebar-toggler-header) not found!");
+        if (!sidebarMenuButtonMobile) console.error("Mobile sidebar menu button (.sidebar-menu-button) not found!");
+        if (!sidebarCloseButton) console.error("Sidebar close button (.sidebar-close-button) not found!");
+        if (!searchInput) console.error("Search input (#header-ycari) not found!");
+
+
+        const toggleDropdown = (dropdown, menu, isOpen) => {
+            if (!dropdown || !menu) { return; }
+            const isDesktopMode = window.innerWidth > 768;
+            const isSidebarCurrentlyCollapsed = sidebarElement.classList.contains("collapsed");
+            
+            dropdown.classList.toggle("open", isOpen);
+            
+            // Desktop collapsed mode uses popover, no height animation
+            if (isDesktopMode && isSidebarCurrentlyCollapsed) {
+                 menu.style.height = 'auto'; // Or remove style if previously set by JS
+            } else {
+                menu.style.height = isOpen ? `${menu.scrollHeight}px` : "0px";
+            }
+        };
+
+        const closeAllDropdowns = (exceptThisDropdown = null) => {
+            document.querySelectorAll(".sidebar .dropdown-container.open").forEach((openDropdown) => {
+                if (openDropdown === exceptThisDropdown) return;
+                const menu = openDropdown.querySelector(".dropdown-menu");
+                if (menu) toggleDropdown(openDropdown, menu, false);
+            });
+        };
+
+        document.querySelectorAll(".sidebar .dropdown-toggle").forEach((dropdownToggle) => {
+            dropdownToggle.addEventListener("click", (e) => {
+                e.preventDefault();
+                const currentDropdown = dropdownToggle.closest(".dropdown-container");
+                const currentMenu = currentDropdown.querySelector(".dropdown-menu");
+                if (!currentDropdown || !currentMenu) { return; }
+                const isCurrentlyOpen = currentDropdown.classList.contains("open");
+
+                // Only close other dropdowns if not in desktop collapsed mode
+                const isDesktopMode = window.innerWidth > 768;
+                const isSidebarCurrentlyCollapsed = sidebarElement.classList.contains("collapsed");
+                if (!isDesktopMode || !isSidebarCurrentlyCollapsed) { 
+                    if (!isCurrentlyOpen) {
+                        closeAllDropdowns(currentDropdown);
+                    }
+                }
+
+                toggleDropdown(currentDropdown, currentMenu, !isCurrentlyOpen);
+            });
+        });
+
+        function handleSidebarToggle() {
+            if (!sidebarElement || !mainContentPusher || !floatingHeader) return;
+            const isMobile = window.innerWidth <= 768;
+
+            if (isMobile) {
+                // Toggle mobile open state
+                sidebarElement.classList.toggle("open-mobile");
+                if (sidebarElement.classList.contains("open-mobile")) {
+                    // Ensure it's not collapsed when mobile open
+                    sidebarElement.classList.remove("collapsed"); 
+                     // Reset dropdowns for mobile view if needed
+                    document.querySelectorAll(".sidebar .dropdown-menu").forEach(menu => menu.style.height = '0px');
+                     closeAllDropdowns(); 
+
+                } else {
+                     // When closing mobile sidebar, ensure margin is 0
+                    mainContentPusher.style.marginLeft = '0px';
+                    floatingHeader.style.marginLeft = '0px';
+                }
+            } else { 
+                // Toggle desktop collapsed state
+                sidebarElement.classList.toggle("collapsed");
+                 // When collapsing on desktop, close dropdowns that are not popovers
+                 if(sidebarElement.classList.contains("collapsed")){
+                     closeAllDropdowns(); // Close all when collapsing on desktop
+                 } else {
+                     // When expanding on desktop, reset inline height styles
+                     document.querySelectorAll(".sidebar .dropdown-menu").forEach(menu => menu.style.height = '0px');
+                     closeAllDropdowns(); // Close all when expanding
+                 }
+
+
+                const newMarginLeft = sidebarElement.classList.contains('collapsed') ? '85px' : '270px';
+                mainContentPusher.style.marginLeft = newMarginLeft;
+                floatingHeader.style.marginLeft = newMarginLeft;
+
+                // Ensure mobile open class is removed in desktop mode
+                 sidebarElement.classList.remove("open-mobile"); 
+            }
+
+             // Always reset dropdown heights when sidebar state changes (except for collapsed desktop popovers)
+             const isDesktopMode = window.innerWidth > 768;
+             const isSidebarCurrentlyCollapsed = sidebarElement.classList.contains("collapsed");
+
+             if (!isDesktopMode || !isSidebarCurrentlyCollapsed) {
+                 document.querySelectorAll(".sidebar .dropdown-container.open").forEach(dropdown => {
+                     const menu = dropdown.querySelector(".dropdown-menu");
+                     if (menu) {
+                          menu.style.height = `${menu.scrollHeight}px`;
+                     }
+                 });
+             }
+        }
+
+
+        if(sidebarTogglerHeader) sidebarTogglerHeader.addEventListener("click", handleSidebarToggle);
+        if(sidebarMenuButtonMobile) sidebarMenuButtonMobile.addEventListener("click", handleSidebarToggle);
+        if(sidebarCloseButton) sidebarCloseButton.addEventListener("click", handleSidebarToggle);
+
+        function setInitialLayout() {
+            if (!sidebarElement || !mainContentPusher || !floatingHeader || !sidebarTogglerHeader || !sidebarMenuButtonMobile || !searchInput) {
+                return;
+            }
+            const isMobile = window.innerWidth <= 768;
+            const isVerySmallMobile = window.innerWidth <= 480;
+
+            if (isMobile) {
+                // Mobile state: sidebar initially hidden, no margin on content
+                sidebarElement.classList.remove("collapsed"); 
+                sidebarElement.classList.remove("open-mobile"); // Start closed
+                mainContentPusher.style.marginLeft = '0px';
+                floatingHeader.style.marginLeft = '0px';
+                sidebarTogglerHeader.style.display = 'none'; // Hide desktop toggler
+                sidebarMenuButtonMobile.style.display = 'flex'; // Show mobile menu button
+
+                // Reset dropdown heights on mobile
+                 document.querySelectorAll(".sidebar .dropdown-menu").forEach(menu => menu.style.height = '0px');
+                 closeAllDropdowns(); 
+
+                 if (isVerySmallMobile) {
+                    searchInput.placeholder = "Cari Matrial Bangunan"; 
+                } else {
+                    searchInput.placeholder = "Cari Kebutuhan kamu..."; 
+                }
+            } else { 
+                // Desktop state: sidebar visible, set margin on content
+                sidebarElement.classList.remove("open-mobile"); 
+                // Check if it should start collapsed or expanded (e.g., based on screen size or preference)
+                // For this code, let's default to expanded on larger screens >= 769px
+                sidebarElement.classList.remove('collapsed'); // Default to expanded on desktop
+
+                const currentMarginLeft = '270px'; // Expanded default margin
+                mainContentPusher.style.marginLeft = currentMarginLeft;
+                floatingHeader.style.marginLeft = currentMarginLeft;
+                
+                sidebarTogglerHeader.style.display = 'block'; // Show desktop toggler
+                sidebarMenuButtonMobile.style.display = 'none'; // Hide mobile menu button
+                
+                searchInput.placeholder = "Cari Kebutuhan kamu di sini..."; 
+
+                // Reset dropdown heights on desktop initial load
+                document.querySelectorAll(".sidebar .dropdown-menu").forEach(menu => menu.style.height = '0px');
+                 closeAllDropdowns(); 
+
+            }
+        }
+
+        // Set initial layout on load and resize
+        setInitialLayout();
+        window.addEventListener('resize', setInitialLayout); 
+
+        // Slideshow functionality
+        var slideIndex = 0; // Start from 0 internally, will adjust to 1-based for slides/dots
+        let slideTimeout; // To hold the timeout ID
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            if (slides.length === 0) return;
+
+            // Hide all slides
+            for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+
+            // Increment slide index, loop back if needed
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1; }
+
+            // Update dots (only if dots exist and match slide count)
+            if (dots.length === slides.length) {
+                for (i = 0; i < dots.length; i++) { dots[i].className = dots[i].className.replace(" active", ""); }
+                if (dots[slideIndex - 1]) dots[slideIndex - 1].className += " active";
+            }
+
+            // Display the current slide
+            if (slides[slideIndex - 1]) slides[slideIndex - 1].style.display = "block";
+
+            // Set timeout for the next slide
+            slideTimeout = setTimeout(showSlides, 3000); // Change image every 3 seconds
+        }
+        // Start the slideshow when the page loads
+        showSlides();
+
+        // Optional: Pause slideshow on hover (not implemented in original code but common)
+        // You could add event listeners to .slideshow-container to pause/resume timeout
+
+
+        // Header search functionality
+        const headerSearchForm = document.getElementById("header-search-form");
+        
+        function performHeaderSearch() {
+            if (!searchInput) { return; }
+            var searchQuery = searchInput.value;
+            // Trim whitespace from search query
+            if (searchQuery.trim() !== "") {
+                // Assuming 'action://' protocol is handled by the app for navigation
+                var lokasi = "action://act/search/" + encodeURIComponent(searchQuery.trim());
+                window.location.href = lokasi;
+            } else {
+                // Optionally provide feedback if search query is empty
+                console.log("Search query is empty.");
+                // You could also trigger a UI feedback like shaking the input or showing a message
+            }
+        }
+
+        if (headerSearchForm) {
+            headerSearchForm.addEventListener("submit", function(e){
+                e.preventDefault(); // Prevent default form submission
+                performHeaderSearch();
+            });
+        }
+
+        // Close sidebar on click outside when open on mobile
+        document.addEventListener('click', function(event) {
+            if (!sidebarElement || !sidebarMenuButtonMobile || !sidebarTogglerHeader) return;
+
+            const isMobile = window.innerWidth <= 768;
+            // Only apply this logic if the sidebar is open in mobile mode
+            if (sidebarElement.classList.contains('open-mobile') && isMobile) {
+                const clickedInsideSidebar = sidebarElement.contains(event.target);
+                const clickedOnMobileToggler = sidebarMenuButtonMobile.contains(event.target);
+                
+                // If the click was outside the sidebar AND not on the button that opens it...
+                if (!clickedInsideSidebar && !clickedOnMobileToggler) {
+                    handleSidebarToggle(); // This will close the mobile sidebar
+                }
+            }
+             // Also close dropdowns if clicking outside them when sidebar is collapsed desktop (popover mode)
+             const isDesktop = window.innerWidth > 768;
+             const isCollapsed = sidebarElement.classList.contains('collapsed');
+             if (isDesktop && isCollapsed) {
+                 const clickedInsideSidebar = sidebarElement.contains(event.target);
+                 // Close dropdowns if click is outside sidebar AND outside any dropdown menu itself
+                 if (!clickedInsideSidebar) {
+                    closeAllDropdowns();
+                 }
+             }
+        });
+
+         // Prevent content clicks from closing the mobile sidebar if sidebar is open
+         if (mainContentPusher && sidebarElement) {
+            mainContentPusher.addEventListener('click', function(event) {
+                 const isMobile = window.innerWidth <= 768;
+                 if (sidebarElement.classList.contains('open-mobile') && isMobile) {
+                    // The click is within the content area, and the sidebar is open mobile.
+                    // The document click listener above will catch this and close the sidebar.
+                    // We don't need to do anything specific *here* unless we wanted to stop
+                    // propagation, but letting the document listener handle it is fine.
+                 }
+            });
+         }
+
+    });
+    </script>
+</body>
+</html>
